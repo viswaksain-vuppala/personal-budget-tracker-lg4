@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152347">
+  <title>Personal Budget Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script defer src="/vendor/chart.js/chart.umd.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <section id="auth" class="auth-screen" hidden>
+    <div class="auth-brand">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">₹</span><span>Personal Budget Tracker</span></div>
+      <div>
+        <h1>Plan your budget.<br>Track your spending.</h1>
+        <p>Keep your categories, monthly budgets, and expenses in one place.</p>
+      </div>
+    </div>
+    <div class="auth-content">
+      <form id="auth-form" class="auth-form">
+        <h2 id="auth-title">Sign in</h2>
+        <label id="name-field" hidden>Name<input name="name" autocomplete="name" minlength="2" maxlength="80"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="auth-feedback" role="status" class="form-feedback"></p>
+        <button type="submit" class="primary" id="auth-submit">Sign in</button>
+        <button type="button" class="link-button" id="auth-switch">Create an account</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">₹</span><span>Budget Tracker</span></div>
+      <nav aria-label="Main navigation">
+        <button type="button" data-view="dashboard"><span aria-hidden="true">◫</span>Overview</button>
+        <button type="button" data-view="categories"><span aria-hidden="true">▦</span>Categories</button>
+        <button type="button" data-view="budgets"><span aria-hidden="true">▤</span>Budgets</button>
+        <button type="button" data-view="expenses"><span aria-hidden="true">⇅</span>Expenses</button>
+        <button type="button" data-view="profile"><span aria-hidden="true">◎</span>Profile</button>
+      </nav>
+      <button type="button" id="logout" class="logout"><span aria-hidden="true">↪</span>Sign out</button>
+    </aside>
+    <main id="main">
+      <header class="topbar">
+        <span id="section-name">Overview</span>
+        <div class="identity"><span id="initials" aria-hidden="true"></span><span id="profile-name"></span></div>
+      </header>
+      <div class="main-content">
+        <div class="page-heading">
+          <div><h1 id="heading"></h1><p id="subtitle"></p></div>
+          <div id="view-actions" class="actions"></div>
+        </div>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <section id="content" aria-label="Page content"></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="editor">
+    <form id="editor-form">
+      <header class="dialog-header"><h2 id="editor-title"></h2><button type="button" class="icon-button" data-close aria-label="Close">×</button></header>
+      <div id="editor-fields"></div>
+      <p id="editor-feedback" role="status" class="form-feedback"></p>
+      <footer class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" id="editor-submit" class="primary">Save</button></footer>
+    </form>
+  </dialog>
+  <noscript>This application requires JavaScript.</noscript>
+</body>
+</html>
