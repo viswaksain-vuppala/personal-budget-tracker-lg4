@@ -1,0 +1,42 @@
+digraph G {
+  graph [bgcolor="white", pad=".25", nodesep=".32", ranksep=".38"];
+  node [shape=box, style="rounded,filled", color="#afc0e2", fillcolor="#edf4ff", fontname="DejaVu Sans", fontsize=12, margin=".15,.12"];
+  edge [color="#3d65a0", fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_access {
+    label="Access Rule"; color="#a9bbdb"; fontname="DejaVu Sans";
+    token [label="Verify the JWT"];
+    query [label="Apply owner filter"];
+    access [label="Owned record?"];
+    result [label="Return record"];
+    missing [label="404"];
+    token -> query -> access;
+    access -> result [label="Yes"];
+    access -> missing [label="No"];
+    {rank=same result missing}
+  }
+  subgraph cluster_data {
+    label="Data Rule"; color="#a9bbdb"; fontname="DejaVu Sans";
+    validate [label="Validate category and month"];
+    insert [label="Insert budget"];
+    unique [label="Compound key available?"];
+    created [label="201"];
+    conflict [label="409"];
+    validate -> insert -> unique;
+    unique -> created [label="Yes"];
+    unique -> conflict [label="No"];
+    {rank=same created conflict}
+  }
+  subgraph cluster_limit {
+    label="Limit Rule"; color="#a9bbdb"; fontname="DejaVu Sans";
+    scope [label="Select owner, category, month"];
+    aggregate [label="Sum expense paise"];
+    comparison [label="Spent > limit?"];
+    over [label="Alert enabled"];
+    within [label="Alert cleared"];
+    scope -> aggregate -> comparison;
+    comparison -> over [label="Yes"];
+    comparison -> within [label="No"];
+    {rank=same over within}
+  }
+  {rank=same token validate scope}
+}

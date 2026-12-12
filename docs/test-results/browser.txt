@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> personal-budget-tracker-lg4@1.0.0 test:browser
+> node scripts/browser-check.js
+
+PASS Chromium registration, category create, budget create, expense create/edit, search, CSV, charts, mobile, profile, reload, and logout.
+PASS Live API and MongoDB evidence captured with redaction.

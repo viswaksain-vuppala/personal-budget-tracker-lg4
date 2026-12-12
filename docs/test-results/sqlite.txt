@@ -1,0 +1,11 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> personal-budget-tracker-lg4@1.0.0 demo:sqlite
+> node scripts/sqlite-demo.js
+
+┌─────────┬──────────┬────────────────────┬──────────────┐
+│ (index) │ category │ description        │ amount_paise │
+├─────────┼──────────┼────────────────────┼──────────────┤
+│ 0       │ 'Books'  │ 'Programming book' │ 62500        │
+└─────────┴──────────┴────────────────────┴──────────────┘
+Rows after delete: 0

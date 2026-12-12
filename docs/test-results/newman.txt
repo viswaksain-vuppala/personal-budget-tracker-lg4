@@ -1,0 +1,56 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> personal-budget-tracker-lg4@1.0.0 test:postman
+> node scripts/run-postman.js
+
+(node:19) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS Health and database connection · HTTP 200
+PASS Register owner · HTTP 201
+PASS Duplicate owner email · HTTP 409
+PASS Sign in owner · HTTP 200
+PASS Incorrect password · HTTP 401
+PASS Register visitor · HTTP 201
+PASS Sign in visitor · HTTP 200
+PASS Get profile · HTTP 200
+PASS Update profile · HTTP 200
+PASS Create Food · HTTP 201
+PASS Create Temporary · HTTP 201
+PASS Find category · HTTP 200
+PASS Update category · HTTP 200
+PASS Search and sort categories · HTTP 200
+PASS Archive category · HTTP 204
+PASS Archived category is hidden · HTTP 404
+PASS Create the January budget · HTTP 201
+PASS Get budget · HTTP 200
+PASS List January budget · HTTP 200
+PASS Update budget limit · HTTP 200
+PASS Restore budget limit · HTTP 200
+PASS Record first expense · HTTP 201
+PASS Get expense · HTTP 200
+PASS Filter and sort expenses · HTTP 200
+PASS Export CSV · HTTP 200
+PASS January totals · HTTP 200
+PASS Visitor cannot read category · HTTP 404
+PASS Visitor cannot update budget · HTTP 404
+PASS Visitor cannot delete expense · HTTP 404
+PASS Visitor cannot use owner category · HTTP 404
+PASS Visitor has no budget records · HTTP 200
+PASS Duplicate January budget returns 409 · HTTP 409
+PASS Same category in February is allowed · HTTP 201
+PASS Delete February budget · HTTP 204
+PASS Below limit · HTTP 200
+PASS Edit expense to exactly the limit · HTTP 200
+PASS At limit remains clear · HTTP 200
+PASS Add one paise above the limit · HTTP 201
+PASS Exceeded alert is set · HTTP 200
+PASS Delete additional expense · HTTP 204
+PASS Alert clears after deletion · HTTP 200
+PASS Missing token · HTTP 401
+PASS Invalid token · HTTP 401
+PASS Expired token · HTTP 401
+PASS Reject invalid category ID · HTTP 400
+PASS Reject invalid budget ID · HTTP 400
+PASS Reject invalid category body · HTTP 400
+PASS Reject negative expense · HTTP 400
+Requests: 48 | Assertions: 92 | Failures: 0

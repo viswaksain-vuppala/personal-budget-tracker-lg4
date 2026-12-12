@@ -1,0 +1,17 @@
+digraph G {
+  graph [bgcolor="white", pad=".25", rankdir=LR, nodesep=".32", ranksep=".5"];
+  node [shape=box, style="rounded,filled", color="#afc0e2", fillcolor="#edf4ff", fontname="DejaVu Sans", fontsize=13, margin=".15,.12"];
+  edge [color="#3d65a0", fontname="DejaVu Sans", fontsize=10];
+  Browser [label="Browser UI\nVanilla JavaScript"];
+  Postman [label="Postman / Newman"];
+  Express [label="Express API\nRoutes and middleware", fillcolor="#dae7ff"];
+  Models [label="Mongoose\nQueries and models"];
+  Database [label="MongoDB\nFour collections", fillcolor="#e3f4ee"];
+  Logs [label="Redacted error log"];
+  {rank=same Browser Postman}
+  Browser -> Express [label="Fetch / JWT"];
+  Postman -> Express [label="HTTP"];
+  Express -> Models;
+  Models -> Database;
+  Express -> Logs;
+}

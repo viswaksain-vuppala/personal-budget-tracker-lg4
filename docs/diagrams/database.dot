@@ -1,0 +1,14 @@
+digraph G {
+  graph [bgcolor="white", pad=".25", rankdir=LR, nodesep=".35", ranksep=".6"];
+  node [shape=record, style=filled, color="#afc0e2", fillcolor="#edf4ff", fontname="DejaVu Sans", fontsize=13, margin=".15,.12"];
+  edge [color="#3d65a0", fontname="DejaVu Sans", fontsize=10];
+  User [label="{Users|_id\lname\lemail (unique)\lpasswordHash\l}"];
+  Category [label="{Categories|_id\luser (ref)\lname\ldescription\larchivedAt\l}"];
+  Budget [label="{Budgets|_id\luser (ref)\lcategory (ref)\lmonth\llimitPaise\l|Unique user + category + month}"];
+  Expense [label="{Expenses|_id\luser (ref)\lcategory (ref)\ldate\lamountPaise\ldescription\l}"];
+  User -> Category [label="1 to many"];
+  User -> Budget [label="1 to many"];
+  User -> Expense [label="1 to many"];
+  Category -> Budget [label="1 to many"];
+  Category -> Expense [label="1 to many"];
+}

@@ -1,0 +1,32 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> personal-budget-tracker-lg4@1.0.0 test
+> node --test tests/api.test.js
+
+▶ LG4 REST API with MongoDB
+  ✔ health reports an active MongoDB connection and security headers (24.102338ms)
+  ✔ registers, normalizes the email, hashes the password, and strips the hash from the response (654.714983ms)
+  ✔ rejects duplicate registration, invalid email, short and oversized UTF-8 passwords (13.706527ms)
+  ✔ signs in two users and rejects incorrect credentials (1243.002943ms)
+  ✔ rejects missing, invalid and expired tokens (4.956428ms)
+  ✔ reads and updates only the signed-in profile and rejects duplicate email changes (16.123429ms)
+  ✔ creates, fetches, updates, searches and paginates categories (21.670183ms)
+  ✔ rejects invalid IDs, malformed JSON, unexpected fields and invalid dates/amounts (23.169407ms)
+  ✔ creates, fetches and filters budgets, rejects a duplicate, allows another month (27.003908ms)
+  ✔ MongoDB accepts exactly one concurrent budget creation (19.273412ms)
+  ✔ recalculates under, equal, over and reset states after expense and budget changes (37.9918ms)
+  ✔ rejects cross-account CRUD, foreign categories on writes and foreign list/export data (44.434771ms)
+  ✔ filters expenses and calculates dashboard totals and category shares from matching dates (41.051127ms)
+  ✔ streams filtered CSV with integer paise conversion and escaped quoted text (13.062149ms)
+  ✔ archives a category while preserving expense and budget history (20.004189ms)
+  ✔ returns a generic 500 and writes a redacted error log (30.080912ms)
+✔ LG4 REST API with MongoDB (2562.65943ms)
+✔ authentication rate limiting returns 429 (236.297089ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3548.66481

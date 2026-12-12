@@ -1,0 +1,4 @@
+MongoDB connected and indexes are ready.
+Personal Budget Tracker is running at http://localhost:3042
+GET /api/health · HTTP 200 {"data":{"status":"ok","database":"connected"}}
+GET / · HTTP 200 · HTML entry point served
