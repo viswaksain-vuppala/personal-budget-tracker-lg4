@@ -9,7 +9,8 @@
     "test": "node --test tests/api.test.js",
     "test:postman": "node scripts/run-postman.js",
     "test:browser": "node scripts/browser-check.js",
-    "demo:sqlite": "node scripts/sqlite-demo.js"
+    "demo:sqlite": "node scripts/sqlite-demo.js",
+    "build": "node scripts/build-static.js"
   },
   "type": "commonjs",
   "private": true,

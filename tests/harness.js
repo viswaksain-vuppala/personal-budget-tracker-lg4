@@ -3,7 +3,7 @@ const { once } = require('node:events');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const { connectDatabase } = require('../config/db');
-const createApp = require('../app');
+const createApp = require('../create-app');
 
 async function testServer(options = {}) {
   const database = 'budget_test_' + randomBytes(8).toString('hex');

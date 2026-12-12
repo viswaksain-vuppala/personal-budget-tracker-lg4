@@ -9,3 +9,6 @@ test-results/
 !docs/test-results/**
 playwright-report/
 .DS_Store
+
+.vercel/
+public/vendor/chart.js/

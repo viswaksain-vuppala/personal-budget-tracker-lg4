@@ -54,6 +54,19 @@ Use Node.js 24 LTS and a running MongoDB instance. The application was tested wi
 
 Run `npm run dev` to restart the server automatically during editing. The health endpoint is `GET /api/health`.
 
+## Deploy on Vercel
+
+Import this repository and select the Express preset and Node.js 24. The configured build copies the Chart.js browser bundle into `public/`. The exported Express entry point opens its MongoDB connection lazily and writes server errors to the platform log.
+
+Set these variables in the Vercel project's Production environment.
+
+| Variable | Value |
+| --- | --- |
+| `MONGODB_URI` | The hosted MongoDB driver URI, with the application's database name |
+| `JWT_SECRET` | A random private signing secret of at least 32 bytes |
+
+The database user needs read and write permissions on the application database, including index creation. Deploy after setting the variables, then check `/api/health` for a connected database and smoke-test sign-in and expense creation.
+
 ## The three project rules
 
 | Rule | Implementation |
@@ -70,7 +83,7 @@ Dates are calendar strings in `YYYY-MM-DD` format. Budget months use `YYYY-MM`, 
 
 | Path | Purpose |
 | --- | --- |
-| `server.js`, `app.js`, `config/` | Startup, Express middleware and MongoDB setup |
+| `server.js`, `app.js`, `create-app.js`, `config/` | Startup, Express middleware and MongoDB setup |
 | `routes/`, `controllers/`, `validators/` | Endpoint, handler and input definitions |
 | `middleware/`, `utils/` | JWT checks, response errors, async logs and dates |
 | `models/`, `services/` | Mongoose schemas, owner queries, spending aggregation and CSV stream |

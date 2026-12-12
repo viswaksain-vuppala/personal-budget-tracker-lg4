@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const createApp = require('./app');
+const createApp = require('./create-app');
 const { connectDatabase } = require('./config/db');
 const { loadSettings } = require('./config/settings');
 

@@ -1,28 +1,36 @@
 const express = require('express');
-const helmet = require('helmet');
-const path = require('node:path');
-const { randomUUID } = require('node:crypto');
-const createApi = require('./routes/api');
-const { handleErrors } = require('./middleware/errors');
-const { createLogger } = require('./utils/logger');
-const HttpError = require('./utils/http-error');
+const { connectDatabase } = require('./config/db');
+const { loadSettings } = require('./config/settings');
+const createApp = require('./create-app');
 
-function createApp(settings, { logError = createLogger() } = {}) {
-  const app = express();
-  app.use(helmet({ contentSecurityPolicy: { directives: {
-    upgradeInsecureRequests: null,
-  } } }));
-  app.use((req, res, next) => {
-    req.id = randomUUID();
-    res.set('X-Request-Id', req.id);
-    next();
+const app = express();
+let initialized;
+
+async function initialize() {
+  const settings = loadSettings();
+  await connectDatabase(settings.mongoUri);
+  // Vercel is the trusted proxy for requests reaching this function.
+  if (process.env.VERCEL === '1') settings.trustProxy = 1;
+  return createApp(settings, {
+    logError: async (event) => console.error(JSON.stringify(event)),
   });
-  app.use('/api', express.json({ limit: '16kb' }), createApi(settings));
-  app.use('/vendor/chart.js', express.static(path.join(__dirname, 'node_modules', 'chart.js', 'dist'), { index: false }));
-  app.use(express.static(path.join(__dirname, 'public')));
-  app.use((_req, _res, next) => next(new HttpError(404, 'NOT_FOUND', 'This route was not found.')));
-  app.use(handleErrors(logError));
-  return app;
 }
 
-module.exports = createApp;
+app.use(async (request, response, next) => {
+  initialized ??= initialize().catch((error) => {
+    initialized = undefined;
+    throw error;
+  });
+  let tracker;
+  try {
+    tracker = await initialized;
+  } catch (error) {
+    console.error('Tracker initialization failed (' + error.name + ').');
+    return response.status(503).set('Cache-Control', 'no-store').json({
+      error: { code: 'SERVICE_UNAVAILABLE', message: 'The tracker is temporarily unavailable.' },
+    });
+  }
+  tracker(request, response, next);
+});
+
+module.exports = app;
