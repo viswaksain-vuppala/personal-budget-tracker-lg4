@@ -16,5 +16,6 @@ Screenshots of the frontend use synthetic records entered through the app and it
 | [10 Newman results](docs/screenshots/10-newman-results.png) | Real Newman output with selected requests and run total | `postman/`, `scripts/run-postman.js` | 5 |
 | [11 Mobile view](docs/screenshots/11-mobile-dashboard.png) | Working dashboard at 390 px wide | `public/css/styles.css`, `public/js/app.js` | 4 |
 | [12 Server and files](docs/screenshots/12-startup-and-project-files.png) | Normal server entry point, live health check, and Git source listing | `server.js`, `config/db.js`, `app.js` | 1, 5 |
+| [13 Public GitHub repository](docs/screenshots/13-public-github-repository.jpg) | Public visibility and the project source on the `main` branch | GitHub repository | 5 |
 
 The [full Newman transcript](docs/test-results/newman.txt) includes requests for create, read, update and deletion or archiving of categories, budgets and expenses. The [integration transcript](docs/test-results/integration.txt) adds the concurrency and server-error runs. See [editable flows](docs/diagrams/FLOWS.md) for the request and rule diagrams.
