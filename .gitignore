@@ -9,6 +9,3 @@ test-results/
 !docs/test-results/**
 playwright-report/
 .DS_Store
-# LG4 group allocation
-
-These responsibilities are the course brief's assignments. The mapping identifies the code and checks each student should be able to explain. Git history records project stages, and individual implementation contributions should be documented from the group's own work.
